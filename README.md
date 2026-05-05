@@ -2,6 +2,8 @@
 
 Lightweight CLI tool and library for processing animated WebP files.
 
+Unlike alternatives that uses fixed frame rates, webp-python uses actual frame durations from the WebP file to ensure lossless conversion.
+
 ## Prerequisites
 
 - Python 3.14+
