@@ -3,8 +3,7 @@ import logging
 import sys
 from pathlib import Path
 
-from webp_python.inspector import extract_webp_metadata
-from webp_python.converter import convert_webp_to_mp4
+from webp_python import Webp
 
 # Configure logging
 logging.basicConfig(
@@ -36,22 +35,16 @@ def main() -> None:
         sys.exit(1)
 
     try:
-        metadata = extract_webp_metadata(input_path)
+        webp = Webp(input_path)
         
         if args.inspect:
-            logger.info(f"Metadata extracted: {len(metadata['frames'])} frames found.")
-            import json
-            def default_serializer(obj):
-                if hasattr(obj, "_asdict"):
-                    return obj._asdict()
-                raise TypeError(f"Object of type {obj.__class__.__name__} is not JSON serializable")
-            
-            print(json.dumps(metadata, indent=2, default=default_serializer))
+            logger.info(f"Metadata extracted: {len(webp.metadata['frames'])} frames found.")
+            webp.inspect(pretty=True)
         else:
             # Default action is conversion
             output_path = Path(args.output) if args.output else input_path.with_name(input_path.name + ".mp4")
             logger.info(f"Converting {input_path.name} to MP4...")
-            convert_webp_to_mp4(input_path, output_path, metadata)
+            webp.convert(output_path)
             logger.info(f"Conversion complete: {output_path}")
 
     except Exception as e:

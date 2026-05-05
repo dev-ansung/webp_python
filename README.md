@@ -1,11 +1,13 @@
 # webp-python
 
-Lightweight library for processing animated WebP files.
+Lightweight CLI tool and library for processing animated WebP files.
 
 ## Prerequisites
 
 - Python 3.14+
-- [ffmpeg](https://ffmpeg.org/) (required for conversion)
+- [uv](https://docs.astral.sh/uv/) - Python package and dependency manager
+- [pillow](https://pillow.readthedocs.io/en/stable/) - Image processing library with WebP support
+- [ffmpeg](https://formulae.brew.sh/formula/ffmpeg) - Video conversion tool
 
 ## Quick Start
 
@@ -28,6 +30,8 @@ uvx --from git+https://github.com/dev-ansung/webp_python webp-python image.webp
 
 ## Usage
 
+### CLI 
+
 ```
 usage: webp-python [-h] [-i] [-o OUTPUT] file
 
@@ -40,4 +44,20 @@ options:
   -h, --help           show this help message and exit
   -i, --inspect        Pretty print metadata without conversion.
   -o, --output OUTPUT  Output path for the converted file (default: input.webp.mp4).
+```
+
+### Library
+
+Add `webp-python` from GitHub:
+```bash
+uv add "webp-python @ git+https://github.com/dev-ansung/webp_python"
+```
+
+```python
+from webp_python import Webp
+
+# Example
+webp = Webp("input.webp")
+webp.inspect()
+webp.convert("output.mp4")
 ```
