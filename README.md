@@ -44,7 +44,7 @@ positional arguments:
 
 options:
   -h, --help           show this help message and exit
-  -i, --inspect        Pretty print metadata without conversion.
+  -i, --inspect        Show file summary (dimensions, duration, etc.) without conversion.
   -o, --output OUTPUT  Output path for the converted file (default: input.webp.mp4).
 ```
 
@@ -60,6 +60,10 @@ from webp_python import Webp
 
 # Example
 webp = Webp("input.webp")
-webp.inspect()
+
+# Show summary (dimensions, duration, frame count)
+print(webp.summary)
+
+# Convert to MP4
 webp.convert("output.mp4")
 ```

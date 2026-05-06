@@ -36,10 +36,17 @@ def main() -> None:
 
     try:
         webp = Webp(input_path)
+        summary = webp.summary
+        
+        if summary:
+            logger.info(f"Dimensions: {summary['dimensions']}")
+            logger.info(f"Total Duration: {summary['total_duration_ms'] / 1000.0:.2f}s")
+            logger.info(f"Average Frame Duration: {summary['average_duration_ms']:.2f}ms")
+            logger.info(f"Frame Count: {summary['frame_count']}")
         
         if args.inspect:
-            logger.info(f"Metadata extracted: {len(webp.metadata['frames'])} frames found.")
-            webp.inspect(pretty=True)
+            # Summary is already printed above
+            pass
         else:
             # Default action is conversion
             output_path = Path(args.output) if args.output else input_path.with_name(input_path.name + ".mp4")
