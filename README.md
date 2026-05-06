@@ -1,6 +1,6 @@
 # webp-python
 
-Lightweight CLI tool and library for processing animated WebP files.
+Lightweight CLI tool and library for processing animated WebP files. Support multi-threaded batch conversion.
 
 Unlike alternatives that uses fixed frame rates, webp-python uses actual frame durations from the WebP file to ensure lossless conversion.
 
@@ -24,6 +24,14 @@ Convert WebP to MP4
 uv run webp-python image.webp
 ```
 
+Convert multiple WebP files in a directory to MP4 using multi-threaded batch conversion:
+
+```bash
+webp-python ./input_dir
+```
+
+This will process all `.webp` files in the directory and output MP4 files to `./input_dir/mp4/`.
+
 Or run with `uvx` without installation
 
 ```bash
@@ -32,20 +40,22 @@ uvx --from git+https://github.com/dev-ansung/webp_python webp-python image.webp
 
 ## Usage
 
-### CLI 
+### CLI
 
-```
-usage: webp-python [-h] [-i] [-o OUTPUT] file
+```bash
+usage: webp-python [-h] [-i] [-o OUTPUT] [-t THREADS] path
 
 WebP Inspection and Conversion Tool
 
 positional arguments:
-  file                 Path to the WebP file to process.
+  path                  Path to a WebP file or a directory containing WebP files.
 
 options:
-  -h, --help           show this help message and exit
-  -i, --inspect        Show file summary (dimensions, duration, etc.) without conversion.
-  -o, --output OUTPUT  Output path for the converted file (default: input.webp.mp4).
+  -h, --help            show this help message and exit
+  -i, --inspect         Show summary (dimensions, duration, etc.) without conversion (ignored for directories).
+  -o, --output OUTPUT   Output path for single file conversion (default: input.webp.mp4).
+  -t, --threads THREADS
+                        Number of concurrent threads for batch conversion (default: 4).
 ```
 
 ### Library
